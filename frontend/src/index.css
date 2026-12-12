@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid #D96B27;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(217, 107, 39, 0.55);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 12px rgba(217, 107, 39, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(217, 107, 39, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 1.6s infinite;
+}
+
+.card-surface {
+  @apply bg-white border border-cream-300/80 rounded-2xl shadow-card transition-all duration-200;
+}
+
+.card-surface:hover {
+  @apply border-forest-800/25 -translate-y-0.5;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-forest-900 px-5 py-3 text-sm font-semibold text-white shadow-soft transition-all hover:bg-forest-800 active:scale-[0.99] disabled:opacity-60;
+}
+
+.btn-accent {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-terracotta-600 px-5 py-3 text-sm font-semibold text-white shadow-soft transition-all hover:bg-terracotta-700 active:scale-[0.99] disabled:opacity-60;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-forest-900/20 bg-cream-100 px-5 py-3 text-sm font-semibold text-forest-900 transition-all hover:bg-cream-200 active:scale-[0.99];
+}
+
+.input-field {
+  @apply w-full rounded-xl border border-cream-300 bg-white px-4 py-2.5 text-sm text-forest-950 placeholder:text-forest-950/45 focus:border-forest-800 focus:outline-none;
+}
